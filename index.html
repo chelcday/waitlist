@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancellation Waitlist · Chelsea Day Bodywork</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1C1917;
+      --cream: #F7F3ED;
+      --clay: #A86C52;
+      --clay-light: #C4896D;
+      --sage: #7D8C72;
+      --dust: #9E9189;
+      --border: #DDD5C8;
+      --card: #FDFAF6;
+      --error: #A85252;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background-image:
+        radial-gradient(ellipse 70% 50% at 15% 10%, rgba(168,108,82,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 60% at 85% 90%, rgba(125,140,114,0.06) 0%, transparent 70%);
+    }
+
+    .page { max-width: 600px; margin: 0 auto; padding: 60px 24px 100px; }
+
+    /* HEADER */
+    .header { margin-bottom: 44px; animation: riseIn 0.8s cubic-bezier(0.16,1,0.3,1) both; text-align: center; }
+    .brand { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: var(--clay); margin-bottom: 18px; }
+    .headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 9vw, 54px); font-weight: 400; line-height: 1.05; margin-bottom: 16px; }
+    .headline em { font-style: italic; color: var(--clay); }
+    .subhead { font-size: 14px; font-weight: 300; color: var(--dust); line-height: 1.75; max-width: 400px; text-align: center; margin: 0 auto; }
+
+
+
+    /* CARDS */
+    .card { background: var(--card); border: 1px solid var(--border); padding: 36px; margin-bottom: 20px; }
+    @media (max-width: 480px) { .card { padding: 26px 20px; } }
+
+    .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dust); padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+
+    /* GATE OPTIONS */
+    .gate-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .gate-option { position: relative; }
+    .gate-option input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .gate-option label { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border: 1px solid var(--border); cursor: pointer; transition: all 0.18s; user-select: none; }
+    .gate-option label:hover { border-color: var(--clay); }
+    .gate-option input:checked + label { border-color: var(--clay); background: rgba(168,108,82,0.04); }
+    .gate-dot { width: 16px; height: 16px; min-width: 16px; border: 1px solid var(--border); border-radius: 50%; margin-top: 2px; position: relative; transition: all 0.18s; }
+    .gate-option input:checked + label .gate-dot { border-color: var(--clay); background: var(--clay); }
+    .gate-option input:checked + label .gate-dot::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 6px; height: 6px; background: white; border-radius: 50%; }
+    .gate-text strong { font-size: 14px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 3px; }
+    .gate-text span { font-size: 12px; font-weight: 300; color: var(--dust); line-height: 1.5; }
+
+    /* FIELDS */
+    .referral-field { display: none; margin-top: 4px; }
+    .referral-field.show { display: block; }
+    .field { margin-bottom: 24px; }
+    .field label { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dust); margin-bottom: 9px; }
+    .field input[type="text"], .field input[type="email"], .field input[type="tel"] { width: 100%; border: none; border-bottom: 1px solid var(--border); background: transparent; padding: 10px 0; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 300; color: var(--ink); outline: none; transition: border-color 0.2s; -webkit-appearance: none; border-radius: 0; }
+    .field input:focus { border-bottom-color: var(--clay); }
+    .field input::placeholder { color: var(--border); }
+    .field.has-error input { border-bottom-color: var(--error); }
+    .err-msg { font-size: 11px; color: var(--error); margin-top: 6px; display: none; }
+    .field.has-error .err-msg { display: block; }
+
+    .gate-error { display: none; padding: 12px 16px; background: rgba(168,82,82,0.07); border: 1px solid rgba(168,82,82,0.2); font-size: 13px; font-weight: 300; color: var(--error); line-height: 1.6; margin-bottom: 16px; }
+    .gate-error.show { display: block; }
+
+    /* TOGGLE GRID */
+    .toggle-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 4px; }
+    .toggle-grid input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
+    .toggle-grid label { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid var(--border); font-size: 10px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--dust); cursor: pointer; transition: all 0.18s; user-select: none; margin: 0; }
+    .toggle-grid input:checked + label { background: var(--clay); border-color: var(--clay); color: white; }
+    .toggle-grid label:hover { border-color: var(--clay); color: var(--clay); }
+
+    .rule { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+    /* NEWSLETTER */
+    .newsletter-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 28px; }
+    .newsletter-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; min-width: 18px; border: 1px solid var(--border); background: transparent; cursor: pointer; margin-top: 2px; position: relative; transition: all 0.18s; border-radius: 0; }
+    .newsletter-row input:checked { background: var(--clay); border-color: var(--clay); }
+    .newsletter-row input:checked::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: white; font-size: 11px; }
+    .newsletter-row p { font-size: 13px; font-weight: 300; color: var(--dust); line-height: 1.6; cursor: pointer; }
+    .newsletter-row p strong { font-weight: 500; color: var(--ink); }
+
+    /* BUTTONS */
+    .btn { width: 100%; background: var(--ink); color: var(--cream); border: none; padding: 17px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; transition: background 0.22s, transform 0.12s; border-radius: 0; }
+    .btn:hover { background: var(--clay); }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { background: var(--border); cursor: not-allowed; }
+
+    /* FORM CARD */
+    .form-card { display: none; animation: riseIn 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+    .form-card.show { display: block; }
+
+    /* SUBMITTING STATE */
+    .submitting-msg { text-align: center; padding: 20px; font-size: 13px; color: var(--dust); font-weight: 300; display: none; }
+    .submitting-msg.show { display: block; }
+
+    /* SUCCESS */
+    .success-view { display: none; text-align: center; padding: 52px 24px; animation: riseIn 0.5s ease both; }
+    .success-view.show { display: block; }
+    .form-inner.hide { display: none; }
+    .success-pos { font-family: 'Cormorant Garamond', serif; font-size: 68px; font-style: italic; color: var(--clay); line-height: 1; margin-bottom: 4px; }
+    .success-pos-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dust); margin-bottom: 22px; }
+    .success-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 10px; }
+    .success-body { font-size: 13px; font-weight: 300; color: var(--dust); line-height: 1.8; }
+
+    /* PUBLIC LIST */
+    .list-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    .list-title { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dust); }
+    .list-count { font-size: 11px; color: var(--dust); font-weight: 300; }
+    .entry-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .entry-row:last-child { border-bottom: none; }
+    .entry-num { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--border); min-width: 26px; text-align: right; }
+    .entry-name { flex: 1; font-size: 14px; font-weight: 400; }
+    .entry-meta { font-size: 11px; color: var(--dust); font-weight: 300; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .entry-tag { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--border); color: var(--dust); white-space: nowrap; }
+    .entry-tag.client { border-color: var(--sage); color: var(--sage); }
+    .entry-tag.referral { border-color: var(--clay); color: var(--clay); }
+    .empty-list { text-align: center; padding: 24px 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--border); }
+    .admin-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .admin-note { font-size: 10px; color: var(--border); font-weight: 300; font-style: italic; }
+    .admin-btn { background: none; border: none; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--border); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: color 0.2s; padding: 0; }
+    .admin-btn:hover { color: var(--error); }
+
+
+
+    .footnote { font-size: 11px; font-weight: 300; color: var(--border); text-align: center; margin-top: 20px; line-height: 1.7; }
+
+    @keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<iframe name="hidden_iframe" style="display:none;"></iframe>
+<div class="page">
+
+
+
+  <!-- Header -->
+  <div class="header">
+    <p class="brand">Chelsea Day Bodywork</p>
+    <h1 class="headline">Cancellation<br><em>Waitlist</em></h1>
+    <p class="subhead">As sessions open up due to cancellations, this list will be contacted first, in order, until the spot is filled.<br><br>Thank you for being here.</p>
+    <p style="font-size:12px;font-weight:400;color:var(--dust);margin-top:12px;letter-spacing:0.04em;">Evergreen Wellness Studio · 1414 Fourth St, 2nd Floor · San Rafael, CA</p>
+  </div>
+
+
+
+  <!-- Gate -->
+  <div class="card" id="gateCard">
+    <div class="section-label">Before you join</div>
+    <div class="gate-options">
+      <div class="gate-option">
+        <input type="radio" name="gate" id="g-client" value="client">
+        <label for="g-client">
+          <span class="gate-dot"></span>
+          <span class="gate-text">
+            <strong>I'm an existing client</strong>
+            <span>I've received bodywork sessions before.</span>
+          </span>
+        </label>
+      </div>
+      <div class="gate-option">
+        <input type="radio" name="gate" id="g-referral" value="referral">
+        <label for="g-referral">
+          <span class="gate-dot"></span>
+          <span class="gate-text">
+            <strong>I was referred by someone</strong>
+            <span>A current client or collaborator pointed me here.</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="referral-field field" id="referralField">
+      <label for="inp-referrer">Who referred you?</label>
+      <input type="text" id="inp-referrer" placeholder="Their name">
+      <p class="err-msg">Please enter the name of who referred you.</p>
+    </div>
+
+    <div class="gate-error" id="gateError">Please make a selection to continue.</div>
+    <button class="btn" onclick="handleGate()">Continue →</button>
+  </div>
+
+  <!-- Form -->
+  <div class="card form-card" id="formCard">
+    <div class="section-label">Your Details</div>
+
+    <div class="form-inner" id="formInner">
+      <div class="field" id="f-name">
+        <label for="inp-name">Full Name</label>
+        <input type="text" id="inp-name" placeholder="Your name" autocomplete="name">
+        <p class="err-msg">Please enter your name.</p>
+      </div>
+      <div class="field" id="f-email">
+        <label for="inp-email">Email</label>
+        <input type="email" id="inp-email" placeholder="your@email.com" autocomplete="email">
+        <p class="err-msg">Please enter a valid email.</p>
+      </div>
+      <div class="field">
+        <label for="inp-phone">Phone <span style="opacity:.45;letter-spacing:0;text-transform:none;font-size:9px;">optional</span></label>
+        <input type="tel" id="inp-phone" placeholder="(415) 000-0000" autocomplete="tel">
+      </div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label>Preferred Days</label>
+        <div class="toggle-grid">
+          <input type="checkbox" id="d-mon" value="Mon"><label for="d-mon">Mon</label>
+          <input type="checkbox" id="d-tue" value="Tue"><label for="d-tue">Tue</label>
+          <input type="checkbox" id="d-wed" value="Wed"><label for="d-wed">Wed</label>
+          <input type="checkbox" id="d-thu" value="Thu"><label for="d-thu">Thu</label>
+          <input type="checkbox" id="d-fri" value="Fri"><label for="d-fri">Fri</label>
+          <input type="checkbox" id="d-sat" value="Sat"><label for="d-sat">Sat</label>
+<input type="checkbox" id="d-flex" value="Flexible"><label for="d-flex">Flexible</label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label>Preferred Times</label>
+        <div class="toggle-grid">
+          <input type="checkbox" id="t-am" value="Morning"><label for="t-am">Morning</label>
+          <input type="checkbox" id="t-mid" value="Midday"><label for="t-mid">Midday</label>
+          <input type="checkbox" id="t-pm" value="Afternoon"><label for="t-pm">Afternoon</label>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <p style="font-size:12px;font-weight:300;color:var(--dust);line-height:1.7;margin-bottom:24px;">By joining this list you'll also receive occasional notes on bodywork, the body, and what's opening up. No noise, unsubscribe anytime.</p>
+
+      <div class="submitting-msg" id="submittingMsg">Saving your spot…</div>
+      <button class="btn" id="submitBtn" onclick="handleSubmit()">Join the Waitlist</button>
+    </div>
+
+    <div class="success-view" id="successView">
+<div class="success-title">You're in.</div>
+      <p class="success-body">You'll be contacted when a cancellation opens up that fits your timing.</p>
+    </div>
+  </div>
+  <p class="footnote">Your information is private and never shared.</p>
+
+</div>
+
+<script>
+  // ─────────────────────────────────────────────
+  // STEP 1: Paste your Apps Script URL here
+  // ─────────────────────────────────────────────
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzAZ70UgAgotBSitcxwe9b397cdYt0hB0WKSJGeOSprA2UH7PR5JJemCcTl-cqTnzby/exec';
+  // ─────────────────────────────────────────────
+
+  let gateType = null;
+  let referrer = '';
+  let cachedList = [];
+
+
+
+  // ── Gate ──
+  document.querySelectorAll('input[name="gate"]').forEach(el => {
+    el.addEventListener('change', () => {
+      gateType = el.value;
+      document.getElementById('gateError').classList.remove('show');
+      const rf = document.getElementById('referralField');
+      gateType === 'referral' ? rf.classList.add('show') : rf.classList.remove('show');
+    });
+  });
+
+  function handleGate() {
+    if (!gateType) {
+      document.getElementById('gateError').classList.add('show');
+      return;
+    }
+    if (gateType === 'referral') {
+      const v = document.getElementById('inp-referrer').value.trim();
+      if (!v) { document.getElementById('referralField').classList.add('has-error'); return; }
+      document.getElementById('referralField').classList.remove('has-error');
+      referrer = v;
+    }
+    document.getElementById('gateCard').style.display = 'none';
+    const fc = document.getElementById('formCard');
+    fc.classList.add('show');
+    fc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── Submit ──
+  async function handleSubmit() {
+    if (!APPS_SCRIPT_URL) {
+      alert('Apps Script URL not set yet. See setup guide.');
+      return;
+    }
+
+    let valid = true;
+    const nameEl  = document.getElementById('inp-name');
+    const emailEl = document.getElementById('inp-email');
+
+    if (!nameEl.value.trim()) {
+      document.getElementById('f-name').classList.add('has-error'); valid = false;
+    } else {
+      document.getElementById('f-name').classList.remove('has-error');
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+      document.getElementById('f-email').classList.add('has-error'); valid = false;
+    } else {
+      document.getElementById('f-email').classList.remove('has-error');
+    }
+
+    if (!valid) return;
+
+    const days  = [...document.querySelectorAll('.toggle-grid input[id^="d-"]:checked')].map(e => e.value);
+    const times = [...document.querySelectorAll('.toggle-grid input[id^="t-"]:checked')].map(e => e.value);
+
+    const entry = {
+      action:     'add',
+      name:       nameEl.value.trim(),
+      email:      emailEl.value.trim(),
+      phone:      document.getElementById('inp-phone').value.trim(),
+      days:       days.join(', '),
+      times:      times.join(', '),
+      newsletter: 'Yes',
+      gateType,
+      referrer:   gateType === 'referral' ? referrer : '',
+      joined:     new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })
+    };
+
+    // Show submitting state
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('submittingMsg');
+    btn.disabled = true;
+    btn.style.display = 'none';
+    msg.classList.add('show');
+
+    // Build query string and send via image src trick — works cross-origin
+    const params = new URLSearchParams(entry).toString();
+    const img = new Image();
+    img.src = APPS_SCRIPT_URL + '?action=add&' + params;
+
+    cachedList.push(entry);
+    setTimeout(() => {
+document.getElementById('submittingMsg').classList.remove('show');
+      document.getElementById('formInner').classList.add('hide');
+      document.getElementById('successView').classList.add('show');
+    }, 500);
+  }
+
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+
+  // ── Init ──
+</script>
+</body>
+</html>
